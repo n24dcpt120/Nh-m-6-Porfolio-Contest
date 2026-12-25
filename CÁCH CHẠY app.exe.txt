@@ -1,0 +1,33 @@
+CÁCH CHẠY app.exe
+
+-------------
+
+*Đã tải MSYS2 UCRT64*
+
+B1: Mở thư mục 'portforlio-contest'
+
+B2: Gõ lệnh 'cmd' vào thanh địa chỉ
+
+B3: Copy paste các lệnh sau:
+set PATH=C:\msys64\ucrt64\bin;%PATH%
+g++ --version
+
+B4: Chạy xong thì copy paste tiếp các lệnh này:
+gcc -O2 -c sqlite3.c -o sqlite3.o
+g++ -std=c++17 -O2 main.cpp sqlite3.o -o app.exe -lws2_32
+
+B5: Gõ lệnh 'app.exe' rồi enter.
+
+-------------
+
+*Chưa tải MSYS2 UCRT64* thì vào https://www.msys2.org/ tải xuống rồi làm như hướng dẫn ở trên.
+
+-------------
+
+*TÀI KHOẢN ADMIN*
+username: admin
+password: admin123
+
+-------------
+
+Tài khoản người dùng có thể tự đăng ký.

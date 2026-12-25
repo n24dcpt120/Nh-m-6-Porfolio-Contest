@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artmeet – Cuộc thi portfolio nghệ thuật</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%231a5fd0'/%3E%3Cpath d='M7 30 15 13l5 10 4-6 9 13z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--b900:#0a2e6e;--b700:#124aa8;--b600:#1a5fd0;--b500:#2b7de9;--b200:#bcd6fb;--b100:#e6f0fe;--b50:#f4f8ff;--ink:#14213d;--mut:#5b6b88;--line:#dbe6f6;--ok:#12a36b;--bad:#d64545;--r:14px;--sh:0 4px 18px #1a5fd01a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--b50);min-height:100vh;display:flex;flex-direction:column;line-height:1.5}
+main{flex:1 0 auto;width:100%;padding-bottom:40px}
+a{color:var(--b600);cursor:pointer;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0 0 .4em;line-height:1.25}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.mut{color:var(--mut)}.empty{text-align:center;color:var(--mut);padding:30px 10px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;background:var(--b600);color:#fff;padding:9px 16px;font-weight:600;transition:.15s}
+button:hover{background:var(--b700)}button:disabled{opacity:.5;cursor:not-allowed}
+button.ghost{background:var(--b100);color:var(--b700)}button.ghost:hover{background:var(--b200)}
+button.red{background:var(--bad)}button.red:hover{background:#b83636}
+button.big{padding:12px 22px;font-size:16px}button.sm{padding:5px 11px;font-size:13px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none;margin:4px 0 10px}
+input:focus,select:focus,textarea:focus{border-color:var(--b500);box-shadow:0 0 0 3px #2b7de926}
+input:disabled,textarea:disabled,input[readonly]{background:#eef3fb;color:#6b7a96}
+label{font-size:13px;font-weight:600;color:var(--mut)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.end{justify-content:flex-end;margin-top:12px}
+.row>*{margin:0}.row input,.row select{width:auto;flex:1;min-width:140px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin:14px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 14px}.bar h2{margin:0}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--b100);color:var(--b700)}
+.tag.live{background:#dcf7ec;color:#0b7a50}.tag.soon{background:#fff3d6;color:#8a5b00}.tag.end{background:#e8ecf4;color:#5b6b88}.tag.bad{background:#fde4e4;color:#a42b2b}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 12px #0a2e6e10}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:66px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;color:var(--b900);cursor:pointer;letter-spacing:-.3px}.logo:hover{text-decoration:none}
+.logo b{color:var(--b500)}
+#nav{display:flex;gap:2px;flex-wrap:wrap}
+#nav a{color:var(--ink);padding:8px 13px;border-radius:9px;font-weight:600;font-size:15px}
+#nav a:hover{background:var(--b100);text-decoration:none}#nav a.on{background:var(--b100);color:var(--b600)}
+.bd{font-style:normal;background:var(--bad);color:#fff;border-radius:99px;font-size:11px;padding:1px 6px;margin-left:4px}
+.search{position:relative;flex:1;min-width:200px;max-width:380px;margin-left:auto}
+.search input{margin:0;padding-left:38px;border-radius:99px;background:var(--b50)}
+.search svg{position:absolute;left:12px;top:11px;color:var(--mut)}
+#sr{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0a2e6e26;overflow:hidden;max-height:420px;overflow-y:auto}
+#sr a{display:flex;gap:10px;align-items:center;padding:9px 12px;color:var(--ink)}#sr a:hover{background:var(--b50);text-decoration:none}
+#sr small{display:block;color:var(--mut)}#sr .all{justify-content:center;color:var(--b600);font-weight:600;border-top:1px solid var(--line)}
+.th{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--b100);flex:none;display:grid;place-items:center;color:var(--b600);font-size:12px}
+.acc{position:relative;outline:none}.accbtn{display:block;cursor:pointer;border-radius:50%;border:2px solid var(--b200);line-height:0}
+.menu{display:none;position:absolute;right:0;top:100%;padding-top:10px;width:250px;z-index:60}
+.acc:hover .menu,.acc:focus-within .menu{display:block}
+.mbox{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 34px #0a2e6e2b;overflow:hidden}
+.mh{padding:14px;background:linear-gradient(135deg,var(--b700),var(--b500));color:#fff;display:flex;gap:10px;align-items:center}
+.mh small{display:block;opacity:.85}
+.mbox a{display:block;padding:11px 16px;color:var(--ink);font-weight:600}.mbox a:hover{background:var(--b50);text-decoration:none}
+.av{border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--b500),var(--b700));color:#fff;display:inline-grid;place-items:center;font-weight:700;vertical-align:middle;flex:none}
+/* hero + home */
+.hero{background:radial-gradient(circle at 85% 20%,#5ea4ff55,transparent 45%),linear-gradient(135deg,var(--b900),var(--b600) 70%,var(--b500));color:#fff;padding:64px 0 70px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:center}
+.hero h1{font-size:42px;margin-bottom:14px}.hero p{font-size:17px;opacity:.93;max-width:560px}
+.hero button.w{background:#fff;color:var(--b700)}.hero button.w:hover{background:var(--b100)}
+.hero button.o{background:transparent;border:2px solid #fff9;color:#fff}.hero button.o:hover{background:#ffffff22}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#ffffff1f;border:1px solid #ffffff3d;border-radius:var(--r);padding:18px;backdrop-filter:blur(4px)}
+.stat b{font-size:32px;display:block}
+.sec{padding:46px 0 6px}.sec h2{font-size:28px;text-align:center;color:var(--b900)}.sec .sub{text-align:center;color:var(--mut);margin:0 auto 26px;max-width:620px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.feat .card{margin:0;text-align:center}.ic{width:54px;height:54px;border-radius:16px;background:var(--b100);color:var(--b600);display:grid;place-items:center;margin:0 auto 12px;font-size:26px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:.2s}.ccard:hover{transform:translateY(-3px)}
+.cb{height:150px;background:linear-gradient(135deg,var(--b700),var(--b500)) center/cover;position:relative;display:grid;place-items:center;color:#ffffff88;font-size:60px;font-weight:800}
+.cb .tag{position:absolute;top:10px;left:10px}
+.cbody{padding:16px;display:flex;flex-direction:column;flex:1}.cbody button{margin-top:auto;align-self:flex-start}
+.cbody .row button{margin:0;align-self:auto}.cbody .row{margin-top:auto;padding-top:12px}
+.meta{list-style:none;padding:0;margin:8px 0 14px;font-size:14px;display:grid;gap:3px}.meta b{color:var(--mut);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;position:relative;box-shadow:var(--sh)}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:18px;width:34px;height:34px;border-radius:50%;background:var(--b600);color:#fff;display:grid;place-items:center;font-weight:800}
+.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.top1{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:center;box-shadow:var(--sh)}
+.ph{height:230px;background-color:var(--b100);background-repeat:no-repeat}
+.top1 .in{padding:14px}.top1 h4{color:var(--b700);margin:0}.avg{margin-top:8px;display:inline-block;background:var(--b100);color:var(--b700);border-radius:99px;padding:4px 14px;font-weight:700}
+.rk{position:absolute;margin:10px;background:var(--b600);color:#fff;border-radius:99px;padding:2px 12px;font-weight:800;z-index:1}
+/* contest + works */
+.chero{background:linear-gradient(135deg,#0a2e6eee,#1a5fd0cc),var(--b700) center/cover;color:#fff;padding:44px 0}
+.chero h1{font-size:34px;margin:8px 0}.chero .meta b{color:#cfe2ff}.chero p{max-width:760px;opacity:.95}
+.chero details{max-width:760px;margin:8px 0}.chero summary{cursor:pointer;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.wm{display:block;height:200px;background:var(--b100);cursor:pointer}.wm img,.wm video{width:100%;height:100%;object-fit:cover;display:block}
+.wb{padding:12px 14px 14px}.wb h4{margin:0;cursor:pointer}.wb p{margin:2px 0 10px;font-size:14px}.wb .row{gap:8px}.wb button{padding:7px 12px;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{background:#fff;color:var(--ink);border:1px solid var(--line)}.chips button.on{background:var(--b600);color:#fff;border-color:var(--b600)}
+.detail{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;margin-top:10px}
+.dm{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;box-shadow:var(--sh);align-self:start}.dm img,.dm video{width:100%;max-height:640px;object-fit:contain;border-radius:10px;display:block;background:#0a2e6e0d}
+.di h1{font-size:30px;margin:8px 0}.desc{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.votes{margin:10px 0 14px;font-size:15px}.votes b{font-size:34px;color:var(--b600);margin-right:6px}
+.back{display:inline-block;margin:20px 0 4px;font-weight:600}
+.note{padding:10px 14px;border-radius:10px;background:var(--b100);color:var(--b700);margin:8px 0 14px;font-size:14px}.note.bad{background:#fde4e4;color:#a42b2b}.note.ok{background:#dcf7ec;color:#0b7a50}
+.mine{display:grid;grid-template-columns:200px 1fr;gap:16px}.mine .m{height:160px;border-radius:10px;overflow:hidden;background:var(--b100)}.mine img,.mine video{width:100%;height:100%;object-fit:cover}
+.pl{list-style:none;padding:0;margin:6px 0 10px;font-size:14px;display:grid;gap:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.edit{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}.edit .pv img,.edit .pv video{width:100%;border-radius:12px;max-height:420px;object-fit:contain;background:var(--b100)}
+.prev{max-width:100%;max-height:180px;border-radius:10px;margin-bottom:8px;display:block}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.tbl th{background:var(--b100);color:var(--b700);text-align:left;padding:10px;font-size:13px}.tbl td{padding:10px;border-top:1px solid var(--line);vertical-align:top;font-size:14px}
+.tbl img,.tbl video{width:96px;height:72px;object-fit:cover;border-radius:8px;display:block}.ov-x{overflow-x:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:20px 0 8px}
+.tabs a{padding:10px 16px;font-weight:700;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px}.tabs a.on{color:var(--b600);border-color:var(--b600)}.tabs a:hover{text-decoration:none;color:var(--b600)}
+.rcard{display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center}.rcard .m{width:110px;height:82px;border-radius:8px;overflow:hidden;background:var(--b100)}.rcard img,.rcard video{width:100%;height:100%;object-fit:cover}
+.authbox{max-width:430px;margin:44px auto}.authbox .tabs{margin-top:0}.err{color:var(--bad);font-size:14px;min-height:20px;margin-bottom:6px}
+.big-av{width:110px;height:110px;font-size:44px;border:4px solid var(--b100)}
+.cw{position:relative}.cw input{padding-right:92px}.cw button{position:absolute;right:5px;top:9px;padding:6px 12px;font-size:13px}
+.rank{font-size:26px;font-weight:800;color:var(--b600);min-width:50px;text-align:center}
+/* trang cá nhân (bố cục kiểu Behance) */
+.pcover{height:250px;border-radius:var(--r);margin-top:20px;background:linear-gradient(135deg,var(--b700),var(--b500)) center/cover;box-shadow:var(--sh)}
+.phead{display:flex;gap:20px;align-items:flex-end;margin-top:-60px;padding:0 24px;flex-wrap:wrap;position:relative}
+.phead .av{border:5px solid #fff;box-shadow:var(--sh)}
+.pinfo{flex:1;min-width:200px;padding-top:68px}
+.pw .wm{height:auto;aspect-ratio:4/3}.pw .wb h4{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pm{margin:4px 0 10px}
+.pcover{position:relative}
+.phead{pointer-events:none}.phead .avw,.phead .row,.pinfo h2,.pinfo span{pointer-events:auto}
+.avw{position:relative;display:inline-block;line-height:0;flex:none;border-radius:50%}
+.avo{position:absolute;inset:5px;border-radius:50%;background:#0a2e6e99;color:#fff;display:grid;place-items:center;text-align:center;padding:14px;line-height:1.25;font-size:13px;font-weight:700;cursor:pointer;opacity:0;transition:.15s;margin:0}
+.avw:hover .avo,.avw:focus-within .avo{opacity:1}
+.cvb{position:absolute;right:14px;bottom:14px;z-index:3;opacity:0;transition:.15s;background:#0a2e6ecc;color:#fff;border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;margin:0;line-height:1.4}
+.cvb:hover{background:#0a2e6e}
+.pcover:hover .cvb,.pcover:focus-within .cvb{opacity:1}
+.pcover.busy,.avw.busy{opacity:.6;pointer-events:none}
+@media(hover:none){.avo{opacity:0}.cvb{opacity:1}.avw .avo{inset:auto 5px 5px 5px;border-radius:0 0 60px 60px;padding:6px;opacity:1;font-size:11px}}
+/* menu ba chấm + chi tiết tác phẩm */
+.di{position:relative}.di h1{padding-right:46px}
+.kb{position:absolute;top:0;right:0;z-index:5}
+.kb .kbb{padding:7px 9px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:50%;line-height:0}.kb .kbb:hover{background:var(--b100);color:var(--b700)}
+.kbm{display:none;position:absolute;right:0;top:calc(100% + 4px);min-width:150px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px #0a2e6e2b;overflow:hidden}
+.kb.open .kbm{display:block}.kbm a{display:block;padding:10px 16px;color:var(--ink);font-weight:600}.kbm a:hover{background:var(--b50);text-decoration:none}
+.rr{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);font-weight:500;margin:7px 0}.rr input{width:auto;margin:0}
+/* footer */
+footer{flex-shrink:0;background:var(--b900);color:#cfe0ff;margin-top:auto}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1.2fr 1fr 1.4fr;gap:28px;padding-top:36px;padding-bottom:26px}
+footer h5{color:#fff;margin:0 0 10px;font-size:15px}footer a{color:#cfe0ff;display:block;margin:5px 0;font-size:14px}footer a.logo{font-size:21px}footer p{margin:5px 0;font-size:14px}
+footer .logo{color:#fff}footer .logo b{color:#7fb6ff}
+.copy{border-top:1px solid #ffffff22;text-align:center;padding:14px;font-size:13px;color:#9fb8e6}
+/* modal + toast */
+.ov{position:fixed;inset:0;background:#0a2e6e88;display:grid;place-items:center;z-index:100;padding:16px}
+.dlg{background:#fff;border-radius:16px;padding:22px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 60px #0a2e6e55}.dlg h3{color:var(--b900)}
+#toasts{position:fixed;bottom:20px;right:16px;z-index:120;display:grid;gap:8px}
+.toast{padding:11px 16px;border-radius:10px;color:#fff;box-shadow:0 6px 20px #0003;animation:fi .25s;max-width:340px}.toast.ok{background:var(--ok)}.toast.bad{background:var(--bad)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+main>*{animation:fi .25s}
+@media(max-width:900px){.hero .wrap,.detail,.edit{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr 1fr}.search{max-width:none;order:5;flex-basis:100%;margin-left:0}.hero h1{font-size:32px}.mine{grid-template-columns:1fr}.rcard{grid-template-columns:90px 1fr}.rcard>:last-child{grid-column:1/-1}}
+@media(max-width:560px){footer .wrap,.two{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="wrap">
+  <a class="logo" onclick="go('home')"></a>
+  <nav id="nav"></nav>
+  <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" autocomplete="off" placeholder="Tìm tác phẩm hoặc tác giả..." oninput="sInput(this)" onkeydown="if(event.key=='Enter')sAll()" onfocus="if(this.value.trim())sInput(this)">
+    <div id="sr"></div></div>
+  <div id="acc"></div>
+</div></header>
+<main id="v"></main>
+<footer>
+  <div class="wrap">
+    <div><a class="logo" onclick="go('home')" style="display:flex"></a><p style="margin-top:12px">Nền tảng dành cho cộng đồng những người yêu nghệ thuật..</p></div>
+    <div><h5>Liên hệ</h5><p>Email: contact@artmeet.vn</p><p>Hotline: 0912 345 678</p></div>
+    <div><h5>Chính sách</h5><a onclick="policy('terms')">Điều khoản sử dụng</a><a onclick="policy('privacy')">Chính sách bảo mật</a><a onclick="policy('rules')">Quy chế cuộc thi</a><a onclick="policy('copyright')">Chính sách bản quyền</a></div>
+    <div><h5>Trụ sở chính</h5><p>97 Man Thiện, Phường Tăng Nhơn Phú,<br>Thành phố Hồ Chí Minh</p></div>
+  </div>
+  <div class="copy">© 2026 Artmeet. Bảo lưu mọi quyền.</div>
+</footer>
+<div id="toasts"></div><div id="modal"></div>
+<script>
+const $=s=>document.querySelector(s);
+let me=null,CS=[],MY=[],CF='live',CSORT='new',AM='login',UQ='',SC='',PF=null;
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api=async(u,d)=>{try{const o=d?{method:'POST',body:d instanceof FormData?d:new URLSearchParams(d)}:{};return await(await fetch(u,o)).json()}catch(e){return{error:'Không kết nối được máy chủ'}}};
+const list=async u=>{const r=await api(u);return Array.isArray(r)?r:[]};
+const V=h=>$('#v').innerHTML=h;
+const staff=()=>me&&me.role!='user';
+const D=d=>d?d.split('-').reverse().join('/'):'';
+const DT=s=>s?new Date(s.replace(' ','T')+'Z').toLocaleString('vi-VN'):'';
+const today=()=>new Date().toLocaleDateString('sv');
+const ST={pending:['Chờ duyệt',''],approved:['Đã duyệt','live'],rejected:['Bị từ chối','bad'],removed:['Đã bị gỡ','bad']};
+const logo=id=>`<svg width="36" height="36" viewBox="0 0 40 40"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eaaff"/><stop offset="1" stop-color="#1a5fd0"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#${id})"/><path d="M7 30 15 13l5 10 4-6 9 13z" fill="#fff"/><circle cx="29" cy="11" r="3.3" fill="#cfe4ff"/></svg><span>Art<b>meet</b></span>`;
+document.querySelectorAll('.logo').forEach((e,i)=>e.innerHTML=logo('lg'+i));
+function toast(t,ok){const e=document.createElement('div');e.className='toast '+(ok?'ok':'bad');e.textContent=t;$('#toasts').appendChild(e);setTimeout(()=>e.remove(),3400)}
+const msg=r=>{if(r.error){toast(r.error);return false}return true};
+function modal(h,w){$('#modal').innerHTML=`<div class="ov" onclick="if(event.target==this)closeM()"><div class="dlg" style="max-width:${w||460}px">${h}</div></div>`}
+const closeM=()=>$('#modal').innerHTML='';
+const ask=(t,ok)=>new Promise(r=>{window._r=r;modal(`<h3>${E(t)}</h3><div class="row end"><button class="ghost" onclick="closeM();_r(false)">Hủy</button><button onclick="closeM();_r(true)">${ok||'Xác nhận'}</button></div>`,400)});
+const askText=(t,l)=>new Promise(r=>{window._r=r;modal(`<h3>${E(t)}</h3><textarea id="at" rows="3" placeholder="${E(l)}"></textarea><div class="row end"><button class="ghost" onclick="closeM();_r(null)">Hủy</button><button onclick="const v=$('#at').value;closeM();_r(v)">Xác nhận</button></div>`,420)});
+const isVid=f=>/\.(mp4|webm)$/i.test(f);
+const media=(f,ctl)=>isVid(f)?`<video src="/uploads/${f}" ${ctl?'controls':'muted preload="metadata"'}></video>`:`<img src="/uploads/${f}" alt="" loading="lazy">`;
+const thumb=f=>isVid(f)?'<span class="th">video</span>':`<img class="th" src="/uploads/${f}" alt="">`;
+const av=(a,n,s)=>a?`<img class="av" src="/uploads/${a}" style="width:${s}px;height:${s}px" alt="">`:`<span class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px">${E((n||'?')[0].toUpperCase())}</span>`;
+const empty=t=>`<p class="empty">${t}</p>`;
+/* ---------- giai đoạn cuộc thi ---------- */
+function phase(c){const t=today();if(c.status!='open')return'ended';if(t<c.start_date)return'soon';if(t>(c.end_date>c.vote_end?c.end_date:c.vote_end))return'ended';return'live'}
+const PH={live:['Đang diễn ra','live'],soon:['Sắp diễn ra','soon'],ended:['Đã kết thúc','end']};
+const badge=c=>c.status=='published'?'<span class="tag end">Đã công bố kết quả</span>':`<span class="tag ${PH[phase(c)][1]}">${PH[phase(c)][0]}</span>`;
+const canSubmit=c=>c.status=='open'&&today()>=c.start_date&&today()<=c.end_date;
+const meta=c=>`<ul class="meta"><li><b>Nộp bài:</b> ${D(c.start_date)} → ${D(c.end_date)}</li><li><b>Bình chọn:</b> ${D(c.vote_start)} → ${D(c.vote_end)}</li><li><b>Giải thưởng:</b> ${E(c.prize||'—')}</li><li><b>Tác phẩm:</b> ${c.n}</li></ul>`;
+const canMng=c=>staff()&&(me.role=='admin'||c.owner==me.id);
+const cardC=(c,mg)=>`<article class="ccard"><div class="cb" ${c.banner?`style="background-image:url(/uploads/${c.banner})"`:''}>${c.banner?'':E((c.title||'A')[0])}${badge(c)}</div><div class="cbody"><h3 ${mg&&staff()?`style="cursor:pointer" onclick="go('contest/${c.id}')"`:''}>${E(c.title)}</h3><p class="mut" style="margin:0">${E(c.theme)}</p>${meta(c)}${mg&&staff()?'':`<button onclick="go('contest/${c.id}')">Xem cuộc thi</button>`}${mg&&canMng(c)?`<div class="row"><button class="sm" onclick="go('managec/${c.id}')">Quản lý</button><button class="ghost sm" onclick="cform(${c.id})">Sửa</button>${c.status=='open'?`<button class="ghost sm" onclick="cl(${c.id})">Đóng</button>`:''}${c.status!='published'?`<button class="ghost sm" onclick="pub(${c.id})">Công bố kết quả</button>`:''}<button class="red sm" onclick="dc(${c.id})">Xóa</button></div>`:''}</div></article>`;
+const pCard=w=>`<div class="wcard pw"><a class="wm" onclick="go('${w.pid?'work/'+w.pid:'product/'+w.id}')">${media(w.image)}</a><div class="wb"><h4 onclick="go('${w.pid?'work/'+w.pid:'product/'+w.id}')" title="${E(w.title)}">${E(w.title)}</h4><div class="pm">${w.contest?`<span class="tag">${E(w.contest)}</span>`:''}</div><button onclick="go('${w.pid?'work/'+w.pid:'product/'+w.id}')">Xem chi tiết</button></div></div>`;
+const workCard=w=>`<div class="wcard"><a class="wm" onclick="go('work/${w.pid}')">${media(w.image)}</a><div class="wb"><h4 onclick="go('work/${w.pid}')">${E(w.title)}</h4><p class="mut">bởi <a onclick="go('profile/${w.uid}')">${E(w.author)}</a></p><div class="row"><button onclick="vote(${w.pid})">♥ Bình chọn · ${w.votes}</button><button class="ghost" onclick="go('work/${w.pid}')">Xem chi tiết</button></div></div></div>`;
+/* ---------- điều hướng ---------- */
+async function refreshMe(){me=(await list('/api/me'))[0]||null;if(staff())me.reports=(await list('/api/reports')).length;nav()}
+function nav(){
+  const L=[['home','Trang chủ'],['contests','Cuộc thi'],['ranking','Xếp hạng']];
+  const tot=me?(me.pending||0)+(me.reports||0):0;
+  if(me){if(me.role!='admin')L.push(['mine','Tác phẩm của tôi']);if(staff())L.push(['admin',(me.role=='admin'?'Quản trị viên':'Ban tổ chức')+(tot?`<i class="bd">${tot}</i>`:'')])}  $('#nav').innerHTML=L.map(x=>`<a data-p="${x[0]}" onclick="go('${x[0]}')">${x[1]}</a>`).join('');
+  $('#acc').innerHTML=me?`<div class="acc" tabindex="0"><span class="accbtn" onclick="mgo('profile/${me.id}')" title="Trang cá nhân">${av(me.avatar,me.display,40)}</span><div class="menu"><div class="mbox"><div class="mh">${av(me.avatar,me.display,44)}<div><b>${E(me.display)}</b><small>@${E(me.username)}${me.role!='user'?' · '+(me.role=='admin'?'Quản trị viên':'Ban tổ chức'):''}</small></div></div>
+    <a onclick="mgo('profile/${me.id}')">Trang cá nhân</a><a onclick="mgo('account')">Quản lý tài khoản</a><a onclick="out()" style="color:var(--bad)">Đăng xuất</a></div></div></div>`
+   :`<button onclick="AM='login';go('auth')">Đăng nhập / Đăng ký</button>`}
+const MYP=()=>me.role=='admin'?'profile/'+me.id:'mine';
+const mgo=p=>{document.activeElement&&document.activeElement.blur();go(p)};
+const go=h=>{closeM();if(location.hash=='#'+h)render(true);else location.hash=h};
+async function out(){document.activeElement&&document.activeElement.blur();await api('/api/logout',{});me=null;AM='login';nav();toast('Đã đăng xuất',1);go('home')}
+const NAVMAP={contest:'contests',work:'contests',results:'contests',search:'contests',editwork:'mine',submit:'mine',managec:'contests'};
+async function render(keep){
+  const[m,a]=location.hash.slice(1).split('/');const p=m&&P[m]?m:'home';const x=a?decodeURIComponent(a):'';
+  const need=['mine','submit','editwork','account','create','managec','admin'];
+  if(need.includes(p)&&!me)return location.replace('#auth');
+  if(p=='mine'&&me.role=='admin')return location.replace('#profile/'+me.id);
+  if((p=='create'||p=='managec')&&!staff())return location.replace('#home');
+  if(p=='admin'&&!staff())return location.replace('#home');
+  if(!keep){scrollTo(0,0);closeM()}
+  document.querySelectorAll('#nav a').forEach(e=>e.classList.toggle('on',e.dataset.p==(NAVMAP[p]||p)));
+  try{await P[p](x)}catch(e){console.error(e);V(`<div class="wrap"><div class="note bad" style="margin-top:30px">Không hiển thị được trang này (${E(e.message)}). Hãy nhấn Ctrl+F5 để tải lại trang.</div></div>`)}}
+addEventListener('hashchange',()=>render());
+/* ---------- tìm kiếm trên header ---------- */
+let st;
+function sInput(el){clearTimeout(st);const v=el.value.trim();if(!v){$('#sr').style.display='none';return}
+  st=setTimeout(async()=>{const l=await list('/api/works?limit=8&q='+encodeURIComponent(v));if($('#q').value.trim()!=v)return;
+    $('#sr').innerHTML=l.length?l.map(w=>`<a onclick="pick(${w.pid})">${thumb(w.image)}<span><b>${E(w.title)}</b><small>${E(w.author)} · ${E(w.contest)}</small></span></a>`).join('')+`<a class="all" onclick="sAll()">Xem tất cả kết quả cho “${E(v)}”</a>`:'<p class="empty">Không tìm thấy tác phẩm phù hợp</p>';
+    $('#sr').style.display='block'},220)}
+const pick=pid=>{$('#sr').style.display='none';go('work/'+pid)};
+function sAll(){const v=$('#q').value.trim();$('#sr').style.display='none';if(v)go('search/'+encodeURIComponent(v))}
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('#sr').style.display='none'});
+/* ---------- trang ---------- */
+const TOP=[
+ {n:'minh.anh_art',tag:'Digital painting',avg:142,pos:'30% 20%',size:'280% auto'},
+ {n:'lan_pencil',tag:'Minh họa bút chì',avg:118,pos:'center',size:'cover'},
+ {n:'ngoc.pixel',tag:'Pixel art & hoạt họa',avg:97,pos:'18% 100%',size:'190% auto'}];
+const P={
+async home(){
+  CS=await list('/api/contests');const live=CS.filter(c=>phase(c)=='live'),tw=CS.reduce((s,c)=>s+c.n,0);
+  V(`<section class="hero"><div class="wrap"><div><span class="tag" style="background:#ffffff26;color:#fff">Cuộc thi portfolio nghệ thuật</span><h1 style="margin-top:14px">Chào mừng bạn đến với Artmeet!</h1>
+   <p>Artmeet là sân chơi trực tuyến dành cho tất cả những ai đam mê sáng tạo và yêu thích nghệ thuật. <br> Đến với Artmeet, bạn có thể: đăng tải các tác phẩm của mình, tham gia các cuộc thi theo chủ đề và nhận bình chọn từ cộng đồng nữa đó.<br> Hãy cùng tham gia với chúng mình nhé!</p>
+   <div class="row" style="margin-top:22px"><button class="w big" onclick="go('contests')">Xem cuộc thi</button>${me?'<button class="o big" onclick="go(\'submit\')">Đăng tác phẩm</button>':'<button class="o big" onclick="go(\'auth\')">Đăng ký ngay</button>'}</div></div>
+   <div class="stats"><div class="stat"><b>${live.length}</b>cuộc thi đang diễn ra</div><div class="stat"><b>${CS.length}</b>cuộc thi trên hệ thống</div><div class="stat"><b>${tw}</b>tác phẩm tham gia</div><div class="stat"><b>24h</b>chỉnh sửa sau khi được duyệt</div></div></div></section>
+  <section class="sec"><div class="wrap"><h2>Giới thiệu về Artmeet</h2><p class="sub">Artmeet được xây dựng để việc thi đấu nghệ thuật trở nên minh bạch, dễ tham gia và có giá trị với người sáng tạo.</p>
+   <div class="feat"><div class="card"><div class="ic">🎨</div><h4>Sân chơi sáng tạo</h4><p class="mut">Nhiều chủ đề, thể loại từ tranh truyền thống, digital đến video nghệ thuật.</p></div>
+   <div class="card"><div class="ic">🗳️</div><h4>Bình chọn công bằng</h4><p class="mut">Mỗi tài khoản một lượt bình chọn cho mỗi tác phẩm, có giám sát chống gian lận.</p></div>
+   <div class="card"><div class="ic">🏆</div><h4>Giải thưởng & kết nối</h4><p class="mut">Kết quả được công bố chính thức, tác giả nổi bật được giới thiệu trên trang chủ.</p></div></div></div></section>
+  <section class="sec"><div class="wrap"><h2>Các cuộc thi đang diễn ra</h2><p class="sub">Chọn một cuộc thi và gửi tác phẩm của bạn ngay hôm nay.</p>
+   ${live.length?`<div class="cgrid">${live.slice(0,3).map(c=>cardC(c)).join('')}</div>${live.length>3?'<p style="text-align:center;margin-top:18px"><button class="ghost" onclick="go(\'contests\')">Xem tất cả cuộc thi</button></p>':''}`:empty('Hiện chưa có cuộc thi nào đang diễn ra. Hãy quay lại sau nhé!')}</div></section>
+  <section class="sec"><div class="wrap"><h2>Cách tham gia cuộc thi</h2><p class="sub">Chỉ với bốn bước đơn giản.</p>
+   <div class="steps" style="margin-top:30px"><div class="step"><h4>Tạo tài khoản</h4><p class="mut">Đăng ký miễn phí chỉ với tên tài khoản và mật khẩu.</p></div>
+   <div class="step"><h4>Chọn cuộc thi</h4><p class="mut">Xem thể lệ, thời gian nộp bài và giải thưởng của từng cuộc thi.</p></div>
+   <div class="step"><h4>Đăng tác phẩm</h4><p class="mut">Tải ảnh hoặc video, chờ ban tổ chức duyệt. Bài đã duyệt được chỉnh sửa trong 24 giờ.</p></div>
+   <div class="step"><h4>Nhận bình chọn</h4><p class="mut">Chia sẻ tác phẩm để cộng đồng bình chọn và chờ kết quả chính thức.</p></div></div></div></section>
+  <section class="sec"><div class="wrap"><h2>Thí sinh xuất sắc</h2><p class="sub">Những gương mặt được cộng đồng yêu thích nhất.</p>
+   <div class="tops">${TOP.map((t,i)=>`<div class="top1"><span class="rk">#${i+1}</span><div class="ph" style="background-image:url(img/sample.jpg);background-size:${t.size};background-position:${t.pos}"></div><div class="in"><h4>@${t.n}</h4><p class="mut" style="margin:2px 0">${t.tag}</p><span class="avg">♥ ${t.avg} vote / cuộc thi</span></div></div>`).join('')}</div></div></section>`)},
+async contests(){
+  CS=await list('/api/contests');
+  const f={live:c=>phase(c)=='live',soon:c=>phase(c)=='soon',ended:c=>phase(c)=='ended'||c.status=='published',all:()=>true}[CF];
+  const l=CS.filter(f);
+  V(`<div class="wrap"><div class="bar"><div class="row" style="gap:16px"><h2>Cuộc thi</h2>${staff()?'<button onclick="cform()">+ Tạo cuộc thi</button>':''}</div><div class="chips">${[['live','Đang diễn ra'],['soon','Sắp diễn ra'],['ended','Đã kết thúc'],['all','Tất cả']].map(x=>`<button class="${CF==x[0]?'on':''}" onclick="CF='${x[0]}';render(true)">${x[1]}</button>`).join('')}</div></div><div id="cf"></div>
+   ${l.length?`<div class="cgrid">${l.map(c=>cardC(c,1)).join('')}</div>`:empty('Không có cuộc thi nào trong mục này.')}</div>`)},
+async contest(id){
+  CS=await list('/api/contests');const c=CS.find(x=>x.id==id);if(!c)return V(`<div class="wrap">${empty('Không tìm thấy cuộc thi.')}</div>`);
+  const l=await list(`/api/works?contest=${id}`+(CSORT=='rank'?'&sort=rank':''));
+  V(`<section class="chero" ${c.banner?`style="background-image:linear-gradient(135deg,#0a2e6ef2,#1a5fd0d9),url(/uploads/${c.banner})"`:''}><div class="wrap">${badge(c)}<h1>${E(c.title)}</h1><p><b>Chủ đề:</b> ${E(c.theme)}</p><p>${E(c.descr)}</p>
+   ${c.rules?`<details><summary>Thể lệ cuộc thi</summary><p style="white-space:pre-wrap">${E(c.rules)}</p></details>`:''}${meta(c)}
+   <div class="row">${canSubmit(c)&&me&&!staff()?`<button class="w" style="background:#fff;color:var(--b700)" onclick="SC=${c.id};go('submit')">Đăng tác phẩm tham gia</button>`:''}${c.status=='published'?`<button style="background:#fff;color:var(--b700)" onclick="go('results/${c.id}')">Kết quả chính thức</button>`:''}<button style="background:#fff;color:var(--b700)" onclick="go('ranking/${c.id}')">Bảng xếp hạng</button></div></div></section>
+   <div class="wrap"><div class="bar"><h2>Tác phẩm tham gia (${l.length})</h2><select style="width:auto;margin:0" onchange="CSORT=this.value;render(true)"><option value="new" ${CSORT=='new'?'selected':''}>Mới nhất</option><option value="rank" ${CSORT=='rank'?'selected':''}>Nhiều bình chọn nhất</option></select></div>
+   ${l.length?`<div class="grid">${l.map(workCard).join('')}</div>`:empty('Chưa có tác phẩm nào được duyệt trong cuộc thi này.')}</div>`)},
+async work(pid){
+  const w=(await list('/api/work?pid='+pid))[0];if(!w)return V(`<div class="wrap">${empty('Không tìm thấy tác phẩm.')}</div>`);
+  V(`<div class="wrap"><a class="back" onclick="history.length>1?history.back():go('contests')">← Quay lại</a><div class="detail"><div class="dm">${media(w.image,1)}</div><div class="di">${kebab(me&&me.id==w.uid?'ownRep()':`repDlg('w',${w.pid})`)}
+   <h1>${E(w.title)}</h1><p class="row" style="gap:8px">${av(w.avatar,w.author,36)}<a onclick="go('profile/${w.uid}')"><b>${E(w.author)}</b></a><small class="mut">@${E(w.username)}</small></p>
+   <p><span class="tag">${E(w.contest)}</span></p>${w.category?`<p class="mut">Thể loại: ${E(w.category)}</p>`:''}<div class="desc">${w.descr?E(w.descr):'<i class="mut">Tác giả chưa thêm mô tả.</i>'}</div>
+   <div class="votes"><b>${w.votes}</b>lượt bình chọn</div><div class="row"><button class="big" onclick="vote(${w.pid})">♥ Bình chọn</button><button class="ghost big" onclick="share('work/${w.pid}')">Chia sẻ</button></div></div></div></div>`)},
+async search(q){
+  const l=await list('/api/works?q='+encodeURIComponent(q));
+  V(`<div class="wrap"><div class="bar"><h2>Kết quả tìm kiếm cho “${E(q)}” (${l.length})</h2></div>${l.length?`<div class="grid">${l.map(workCard).join('')}</div>`:empty('Không tìm thấy tác phẩm phù hợp.')}</div>`)},
+async ranking(id){
+  CS=await list('/api/contests');
+  if(!CS.length)return V(`<div class="wrap">${empty('Chưa có cuộc thi nào.')}</div>`);
+  const c=CS.find(x=>x.id==id)||CS.find(x=>phase(x)=='live')||CS[0];
+  const l=await list(`/api/works?contest=${c.id}&sort=rank`);
+  let r=0,pv=null;
+  V(`<div class="wrap"><div class="bar"><h2>Bảng xếp hạng</h2><select style="width:auto;margin:0" onchange="go('ranking/'+this.value)">${CS.map(x=>`<option value="${x.id}" ${x.id==c.id?'selected':''}>${E(x.title)}</option>`).join('')}</select></div>
+   <div class="note">${c.status=='published'?`Cuộc thi đã công bố kết quả. <a onclick="go('results/${c.id}')">Xem kết quả chính thức</a>`:'Bảng xếp hạng tạm thời, tính theo số lượt bình chọn hợp lệ hiện tại và có thể thay đổi đến khi công bố kết quả.'}</div>
+   ${l.map((w,i)=>{if(w.votes!==pv){r=i+1;pv=w.votes}return `<div class="card rcard" style="cursor:pointer" onclick="go('work/${w.pid}')"><div class="rank">${r<=3?['🥇','🥈','🥉'][r-1]+' ':''}#${r}</div><div style="display:flex;gap:14px;align-items:center"><div class="m">${media(w.image)}</div><div><b>${E(w.title)}</b><br><span class="mut">${E(w.author)} · ♥ ${w.votes} lượt</span></div></div><span></span></div>`}).join('')||empty('Chưa có tác phẩm nào được duyệt trong cuộc thi này.')}</div>`)},
+async results(id){
+  const l=await list('/api/results?contest='+id);
+  V(`<div class="wrap"><a class="back" onclick="go('contest/${id}')">← Quay lại cuộc thi</a><div class="bar"><h2>Kết quả chính thức</h2></div>${l.map(r=>`<div class="card rcard"><div class="rank">#${r.rank}</div><div style="display:flex;gap:14px;align-items:center"><div class="m" style="width:110px;height:82px">${media(r.image)}</div><div><b>${E(r.title)}</b><br><span class="mut">${E(r.username)} · ♥ ${r.votes} lượt</span><br><small class="mut">Công bố: ${DT(r.published)}</small></div></div><span></span></div>`).join('')||empty('Chưa có kết quả.')}</div>`)},
+async profile(id){
+  const pf=(await list('/api/profile?id='+id))[0];if(!pf)return V(`<div class="wrap">${empty('Không tìm thấy người dùng.')}</div>`);
+  const l=await list('/api/profile/works?id='+id);PF=pf;const own=me&&me.id==pf.id,name=pf.fullname||pf.username;
+  V(`<div class="wrap"><div class="pcover" ${pf.cover?`style="background-image:url(/uploads/${pf.cover})"`:''}>${own?`<label class="cvb">Thay đổi ảnh bìa<input type="file" accept="image/jpeg,image/png,image/gif,image/webp" hidden onchange="pickImg('cover',this)"></label>`:''}</div>
+   <div class="phead">${own?`<div class="avw">${av(pf.avatar,name,120)}<label class="avo">Thay đổi ảnh đại diện<input type="file" accept="image/jpeg,image/png,image/gif,image/webp" hidden onchange="pickImg('avatar',this)"></label></div>`:av(pf.avatar,name,120)}<div class="pinfo"><h2 style="margin:0">${E(name)}</h2><span class="mut">@${E(pf.username)}</span></div>
+    ${own?`<div class="row" style="padding-bottom:6px"><button class="ghost" onclick="lookDlg()">Chỉnh sửa trang cá nhân</button><button onclick="go('submit')">+ Đăng tác phẩm</button></div>`:''}</div>
+   <div class="tabs" style="margin-top:22px"><a class="on">Thư viện <span class="tag">${l.length}</span></a></div>
+   ${l.length?`<div class="grid">${l.map(pCard).join('')}</div>`:empty(own?'Thư viện của bạn đang trống. Hãy đăng tác phẩm đầu tiên!':'Người dùng này chưa đăng tác phẩm nào.')}</div>`)},
+async product(id){
+  const w=(await list('/api/product?id='+id))[0];if(!w)return V(`<div class="wrap">${empty('Không tìm thấy tác phẩm.')}</div>`);
+  const en=await list('/api/product/entries?id='+id),own=me&&me.id==w.uid;
+  V(`<div class="wrap"><a class="back" onclick="history.length>1?history.back():go('profile/${w.uid}')">← Quay lại</a><div class="detail"><div class="dm">${media(w.image,1)}</div><div class="di">${kebab(own?'ownRep()':`repDlg('p',${w.id})`)}
+   <h1>${E(w.title)}</h1><p class="row" style="gap:8px">${av(w.avatar,w.author,36)}<a onclick="go('profile/${w.uid}')"><b>${E(w.author)}</b></a><small class="mut">@${E(w.username)}</small></p>
+   ${en.length?`<ul class="pl">${en.map(e=>`<li><span class="tag">${E(e.contest)}</span> ${e.status=='approved'?`<a onclick="go('work/${e.pid}')">Xem và bình chọn</a>`:`<span class="tag ${ST[e.status]?ST[e.status][1]:''}">${ST[e.status]?ST[e.status][0]:e.status}</span>`}</li>`).join('')}</ul>`:''}
+   ${w.category?`<p class="mut">Thể loại: ${E(w.category)}</p>`:''}<div class="desc">${w.descr?E(w.descr):'<i class="mut">Tác giả chưa thêm mô tả.</i>'}</div>
+   <div class="row">${en.filter(e=>e.status=='approved').length==1?`<button class="big" onclick="vote(${en.find(e=>e.status=='approved').pid})">♥ Bình chọn</button>`:en.some(e=>e.status=='approved')?'':`<button class="big" disabled title="Tác phẩm chưa tham gia cuộc thi nào nên chưa thể bình chọn">♥ Bình chọn</button>`}<button class="ghost big" onclick="share('product/${w.id}')">Chia sẻ</button>${own?`<button class="ghost big" onclick="go('editwork/${w.id}')">Sửa tác phẩm</button>`:''}</div></div></div></div>`)},
+auth(){
+  V(`<div class="authbox card"><div class="tabs"><a class="${AM=='login'?'on':''}" onclick="AM='login';render(true)">Đăng nhập</a><a class="${AM=='register'?'on':''}" onclick="AM='register';render(true)">Đăng ký</a></div>
+   <form onsubmit="authSubmit();return false"><label>Tên tài khoản</label><input id="au" autocomplete="username" placeholder="VD: nghesi_01" required>
+   ${AM=='register'?'<label>Email (không bắt buộc)</label><input id="ae" type="email" placeholder="ban@email.com">':''}
+   <label>Mật khẩu</label><input id="ap" type="password" autocomplete="${AM=='login'?'current-password':'new-password'}" placeholder="Tối thiểu 6 ký tự" required>
+   ${AM=='register'?'<label>Nhập lại mật khẩu</label><input id="ap2" type="password" autocomplete="new-password" required><p class="mut" style="font-size:13px;margin:-4px 0 8px">Tên tài khoản 3–30 ký tự: chữ, số, dấu _ và .</p>':''}
+   <div class="err" id="aerr"></div><button class="big" style="width:100%">${AM=='login'?'Đăng nhập':'Tạo tài khoản'}</button></form></div>`)},
+async mine(){
+  MY=grp(await list('/api/works/mine'));CS=await list('/api/contests');const op=CS;const live=staff()?[]:op.filter(canSubmit);
+  V(`<div class="wrap"><div class="bar"><h2>Tác phẩm của tôi</h2><button onclick="go('submit')">+ Đăng tác phẩm mới</button></div>${MY.map(w=>{
+    const joined=w.ps.map(p=>p.contest_id),can=live.filter(c=>!joined.includes(c.id));
+    return `<div class="card mine"><div class="m">${media(w.image)}</div><div><h3 style="margin-bottom:2px">${E(w.title)}</h3><small class="mut">${E(w.category)}</small>
+     <ul class="pl">${w.ps.length?w.ps.map(p=>`<li>${E(p.contest)} — <span class="tag ${ST[p.status]?ST[p.status][1]:''}">${ST[p.status]?ST[p.status][0]:p.status}</span>${p.reason?` <small class="mut">(${E(p.reason)})</small>`:''}</li>`).join(''):'<li class="mut">Chưa tham gia cuộc thi nào</li>'}</ul>
+     <div class="row"><button onclick="go('editwork/${w.id}')">Sửa bài dự thi</button>${can.length?`<select id="j${w.id}" style="max-width:220px">${can.map(c=>`<option value="${c.id}">${E(c.title)}</option>`).join('')}</select><button class="ghost" onclick="jn(${w.id})">Tham gia thêm</button>`:''}</div></div></div>`}).join('')||empty('Bạn chưa có tác phẩm nào. Hãy đăng tác phẩm đầu tiên!')}</div>`)},
+async submit(){
+  CS=await list('/api/contests');const l=staff()?[]:CS.filter(canSubmit),sc=SC;SC='';
+  V(`<div class="wrap"><div class="card" style="max-width:640px;margin:28px auto"><h2>Đăng tác phẩm</h2>
+   ${staff()?'<input type="hidden" id="c" value="">':`<label>Cuộc thi tham gia (không bắt buộc)</label><select id="c" onchange="cn()"><option value="">Không tham gia cuộc thi nào</option>${l.map(c=>`<option value="${c.id}" ${c.id==sc?'selected':''}>${E(c.title)}</option>`).join('')}</select>`}
+   <label>Tên tác phẩm</label><input id="t" maxlength="120"><label>Thể loại</label><input id="ca" placeholder="Tranh sơn dầu, digital, ảnh...">
+   <label>Mô tả chi tiết</label><textarea id="d" rows="5"></textarea><label>Tệp tác phẩm (ảnh hoặc video mp4/webm)</label><input id="f" type="file" accept="image/*,video/mp4,video/webm" onchange="pv(this,'pvw')"><div id="pvw"></div>
+   <div class="note" id="sn"></div><button class="big" id="sb" onclick="up()">Đăng tác phẩm</button></div></div>`);cn()},
+async editwork(id){
+  MY=grp(await list('/api/works/mine'));const w=MY.find(x=>x.id==id);if(!w)return V(`<div class="wrap">${empty('Không tìm thấy tác phẩm.')}</div>`);
+  const ap=w.ps.some(p=>p.status=='approved'),dis=w.can_edit?'':'disabled';
+  V(`<div class="wrap"><a class="back" onclick="go(MYP())">${me.role=='admin'?'← Trang cá nhân':'← Tác phẩm của tôi'}</a><div class="card"><h2>Sửa tác phẩm</h2><div class="edit"><div class="pv">${media(w.image,1)}<p class="mut" style="margin-top:8px">Thể loại: ${E(w.category)||'—'}<br>Đăng lúc: ${DT(w.created)}</p>
+   <ul class="pl">${w.ps.map(p=>`<li>${E(p.contest)} — <span class="tag ${ST[p.status]?ST[p.status][1]:''}">${ST[p.status]?ST[p.status][0]:p.status}</span>${p.reason?` <small class="mut">(${E(p.reason)})</small>`:''}</li>`).join('')}</ul></div>
+   <div>${!w.can_edit?'<div class="note bad">Đã quá 24 giờ kể từ khi tác phẩm được duyệt nên không thể chỉnh sửa nữa.</div>':ap?`<div class="note ok">Tác phẩm đã được duyệt. Bạn có thể chỉnh sửa đến ${DT(w.edit_until)}.</div>`:w.ps.length?'<div class="note">Tác phẩm chưa được duyệt — bạn vẫn có thể sửa. Mỗi lần lưu, bài sẽ được gửi lại cho quản trị viên để duyệt.</div>':'<div class="note">Tác phẩm chưa tham gia cuộc thi nào — bạn có thể sửa thoải mái.</div>'}
+   <label>Tên tác phẩm</label><input id="et" value="${E(w.title)}" maxlength="120" ${dis}><label>Mô tả chi tiết</label><textarea id="ed" rows="9" ${dis}>${E(w.descr)}</textarea>
+   <div class="row"><button onclick="sw(${w.id})" ${dis}>Lưu thay đổi</button><button class="red" onclick="dw(${w.id})">Xóa tác phẩm</button></div></div></div></div></div>`)},
+async account(){
+  const pf=(await list('/api/profile'))[0];if(!pf)return;
+  V(`<div class="wrap"><div class="card" style="max-width:700px;margin:28px auto"><h2>Quản lý tài khoản</h2>
+   <p class="mut" style="margin-top:0">Muốn đổi ảnh đại diện hoặc ảnh bìa? Vào <a onclick="go('profile/${pf.id}')">Trang cá nhân</a> của bạn.</p>
+   <div class="two"><div><label>Tên hiển thị</label><input id="fn" value="${E(pf.fullname)}" maxlength="80"></div><div><label>Tên tài khoản (không được trùng)</label><input id="un" value="${E(pf.username)}" maxlength="30"></div>
+   <div><label>Giới tính</label><select id="gd">${['','Nam','Nữ','Khác'].map(g=>`<option value="${g}" ${pf.gender==g?'selected':''}>${g||'Chưa chọn'}</option>`).join('')}</select></div><div><label>Ngày tháng năm sinh</label><input id="bd" type="date" value="${E(pf.birthdate)}"></div></div>
+   <label>Email</label><input value="${E(pf.email)}" readonly>
+   <div class="row"><button onclick="sv()">Lưu thay đổi</button><button class="ghost" onclick="pwDlg()">Đổi mật khẩu</button></div></div></div>`)},
+create(){location.replace('#contests')},
+async managec(id){
+  CS=await list('/api/contests');const c=CS.find(x=>x.id==id);if(!c||(me.role!='admin'&&c.owner!=me.id))return V(`<div class="wrap">${empty('Bạn không có quyền quản lý cuộc thi này.')}</div>`);
+  const[pend,l]=await Promise.all([list('/api/works/pending?contest='+id),list(`/api/works?contest=${id}&sort=rank`)]);
+  V(`<div class="wrap"><a class="back" onclick="go('contests')">← Danh sách cuộc thi</a><div class="card"><h2 style="margin:0">${E(c.title)} ${badge(c)}</h2><p class="mut" style="margin:2px 0">${E(c.theme)}</p>${meta(c)}</div>
+   ${pend.length?`<div class="bar"><h2>Chờ duyệt (${pend.length})</h2></div>${pend.map(reviewCard).join('')}`:''}
+   <div class="bar"><h2>Tác phẩm tham gia (${l.length})</h2></div>${l.length?`<div class="ov-x"><table class="tbl"><tr><th>#</th><th>Hình ảnh</th><th>Tên tác phẩm</th><th>Mô tả</th><th>Lượt bình chọn</th><th>Thao tác</th></tr>${l.map((w,i)=>`<tr><td>${i+1}</td><td>${media(w.image)}</td><td><b>${E(w.title)}</b><br><small class="mut">${E(w.author)}</small></td><td style="max-width:360px;white-space:pre-wrap">${E(w.descr)}</td><td><b style="color:var(--b600);font-size:18px">${w.votes}</b></td><td><div class="row" style="gap:6px"><button class="ghost sm" onclick="votesDlg(${c.id},${w.id})">Người bình chọn</button><button class="red sm" onclick="rmWork(${w.pid})">Gỡ tác phẩm</button></div></td></tr>`).join('')}</table></div>`:empty('Chưa có tác phẩm nào được duyệt.')}</div>`)},
+};
+P.admin=async function(tab){
+  const T=[['pending','Chờ duyệt'+(me.pending?`<i class="bd">${me.pending}</i>`:'')],['reports','Báo cáo vi phạm'+(me.reports?`<i class="bd">${me.reports}</i>`:'')],['votes','Giám sát bình chọn'],['users','Người dùng']];if(me.role!='admin')T.pop();
+  tab=T.some(t=>t[0]==tab)?tab:'pending';
+  let h=`<div class="wrap"><div class="bar"><h2>${me.role=='admin'?'Quản trị':'Ban tổ chức'}</h2></div><div class="tabs">${T.map(t=>`<a class="${t[0]==tab?'on':''}" onclick="go('admin/${t[0]}')">${t[1]}</a>`).join('')}</div>`;
+  if(tab=='pending'){const l=await list('/api/works/pending');h+=l.map(reviewCard).join('')||empty('Không có bài chờ duyệt.')}
+  if(tab=='reports'){const l=await list('/api/reports');h+=l.map(r=>`<div class="card rcard"><div class="m">${media(r.image)}</div><div><b>${E(r.title)}</b><br>${r.contest?`<span class="tag">${E(r.contest)}</span> `:''}Lý do: ${E(r.reason)} <small class="mut">(bởi ${E(r.reporter)})</small></div><div class="row"><button class="red sm" onclick="rs(${r.id},'remove')">${r.contest?'Gỡ khỏi cuộc thi':'Gỡ tác phẩm'}</button><button class="ghost sm" onclick="rs(${r.id},'dismiss')">Bỏ qua</button></div></div>`).join('')||empty('Không có báo cáo.')}
+  if(tab=='votes'){const l=await list('/api/votes/monitor');h+=`<p class="mut">500 lượt bình chọn mới nhất${me.role=='admin'?'':' trong các cuộc thi của bạn'}</p>`+l.map(v=>`<div class="card row" style="padding:12px;justify-content:space-between"><span><b>${E(v.voter)}</b> → ${E(v.title)} ${v.contest?`<span class="tag">${E(v.contest)}</span>`:''} <small class="mut">${DT(v.at)}${v.newacc?' · tài khoản mới (<1 ngày)':''}</small> <span class="tag ${v.status=='valid'?'live':'bad'}">${v.status=='valid'?'hợp lệ':'đã hủy'}</span></span>${me.role=='admin'?`<button class="ghost sm" onclick="vc(${v.id},'${v.status=='valid'?'invalid':'valid'}')">${v.status=='valid'?'Hủy lượt':'Khôi phục'}</button>`:''}</div>`).join('')}
+  if(tab=='users'){const us=await list('/api/users?q='+encodeURIComponent(UQ));
+    h+=`<div class="card"><div class="row"><input id="uq" value="${E(UQ)}" placeholder="Tìm tên tài khoản" onkeydown="if(event.key=='Enter'){UQ=this.value;render(true)}"><button onclick="UQ=$('#uq').value;render(true)">Tìm</button></div><hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+     <b>Cấp tài khoản tổ chức tạm thời</b><div class="row" style="margin-top:6px"><input id="nu" placeholder="Tên tài khoản"><input id="np" placeholder="Mật khẩu"><input id="nd" type="number" value="7" min="1" style="max-width:90px"><span>ngày</span><button onclick="tmp()">Cấp</button></div></div>`+
+    `<div class="ov-x"><table class="tbl"><tr><th>Tài khoản</th><th>Vai trò</th><th>Trạng thái</th><th>Email</th><th>Cảnh cáo</th><th>Thao tác</th></tr>${us.map(u=>`<tr><td><b>${E(u.username)}</b>${u.expires?`<br><small class="mut">hết hạn ${D(u.expires)}</small>`:''}</td><td>${u.role}</td><td><span class="tag ${u.status=='active'?'live':'bad'}">${u.status=='active'?'hoạt động':'bị khóa'}</span></td><td>${E(u.email)}</td><td>${u.warnings}</td><td>${u.role!='admin'?`<div class="row" style="gap:6px"><button class="ghost sm" onclick="lk(${u.id},'${u.status=='active'?'locked':'active'}')">${u.status=='active'?'Khóa':'Mở khóa'}</button><button class="ghost sm" onclick="wn(${u.id})">Cảnh cáo</button><button class="ghost sm" onclick="rl(${u.id},'${u.role=='user'?'organizer':'user'}')">${u.role=='user'?'Cấp quyền tổ chức':'Thu hồi quyền'}</button><button class="red sm" onclick="du(${u.id})">Xóa</button></div>`:''}</td></tr>`).join('')}</table></div>`}
+  V(h+'</div>')};
+const reviewCard=w=>`<div class="card rcard"><div class="m">${media(w.image)}</div><div><b>${E(w.title)}</b> <small class="mut">— ${E(w.author)} (@${E(w.username)})</small><br><small class="mut">${E(w.contest)} · gửi lúc ${DT(w.at)}</small>${w.descr?`<p style="margin:4px 0 0;white-space:pre-wrap">${E(w.descr)}</p>`:''}</div><div class="row"><button class="sm" onclick="rv(${w.id},'approve')">Duyệt</button><button class="ghost sm" onclick="rv(${w.id},'reject')">Từ chối</button></div></div>`;
+function grp(l){const m=new Map();l.forEach(r=>{if(!m.has(r.id))m.set(r.id,{...r,ps:[]});if(r.contest_id)m.get(r.id).ps.push(r)});return[...m.values()]}
+/* ---------- hành động ---------- */
+const done=async(p,after,ok)=>{const r=await p;if(msg(r)){if(ok)toast(ok,1);await refreshMe();after()}};
+async function authSubmit(){
+  const u=$('#au').value.trim(),p=$('#ap').value,er=t=>$('#aerr').textContent=t;er('');
+  if(AM=='register'){
+    if(p!=$('#ap2').value)return er('Mật khẩu nhập lại không khớp');
+    const r=await api('/api/register',{username:u,password:p,email:$('#ae').value.trim()});if(r.error)return er(r.error)}
+  const r=await api('/api/login',{username:u,password:p});if(r.error)return er(r.error);
+  await refreshMe();toast(AM=='register'?'Đăng ký thành công! Chào mừng bạn đến với Artmeet':'Đăng nhập thành công',1);go('home')}
+async function vote(pid){if(!me){toast('Hãy đăng nhập để bình chọn');return go('auth')}if(msg(await api('/api/vote',{pid}))){toast('Đã bình chọn!',1);render(true)}}
+async function share(h){const u=location.origin+'/#'+h;try{await navigator.clipboard.writeText(u);toast('Đã copy liên kết tác phẩm',1)}catch(e){prompt('Sao chép liên kết:',u)}}
+const kebab=act=>`<div class="kb"><button class="kbb" onclick="kbt(event)" aria-label="Tùy chọn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button><div class="kbm"><a onclick="${act}">Báo cáo</a></div></div>`;
+function kbt(e){e.stopPropagation();const k=e.currentTarget.parentNode,o=k.classList.contains('open');document.querySelectorAll('.kb.open').forEach(x=>x.classList.remove('open'));if(!o)k.classList.add('open')}
+document.addEventListener('click',()=>document.querySelectorAll('.kb.open').forEach(x=>x.classList.remove('open')));
+const ownRep=()=>toast('Bạn không thể báo cáo tác phẩm của chính mình');
+const RR=['Vi phạm bản quyền / đạo nhái','Nội dung phản cảm, không phù hợp','Spam hoặc gian lận bình chọn','Lý do khác'];
+function repDlg(k,id){if(!me){toast('Hãy đăng nhập để báo cáo');return go('auth')}
+  modal(`<h3>Báo cáo tác phẩm</h3><p class="mut" style="margin-top:0">Hãy cho chúng mình biết tác phẩm này có vấn đề gì.</p>${RR.map((t,i)=>`<label class="rr"><input type="radio" name="rr" value="${E(t)}" ${i?'':'checked'}>${t}</label>`).join('')}
+   <label style="display:block;margin-top:10px">Mô tả chi tiết</label><textarea id="rd" rows="4" placeholder="Mô tả thêm về vi phạm (bắt buộc nếu chọn “Lý do khác”)"></textarea>
+   <div class="row end"><button class="ghost" onclick="closeM()">Hủy</button><button class="red" onclick="sendRep('${k}',${id})">Gửi báo cáo</button></div>`,460)}
+async function sendRep(k,id){const t=document.querySelector('input[name=rr]:checked').value,d=$('#rd').value.trim();if(t==RR[3]&&!d)return toast('Hãy mô tả lý do báo cáo');
+  const reason=d?t+': '+d:t,r=await api('/api/report',k=='p'?{product_id:id,reason}:{pid:id,reason});if(msg(r)){closeM();toast('Đã gửi báo cáo, cảm ơn bạn!',1)}}
+function pv(el,t){const f=el.files[0];$('#'+t).innerHTML=f?(f.type.startsWith('video')?`<video class="prev" src="${URL.createObjectURL(f)}" controls></video>`:`<img class="prev" src="${URL.createObjectURL(f)}">`):''}
+function pvAv(el){const f=el.files[0];if(f)$('#avp').innerHTML=`<img class="av" style="width:80px;height:80px" src="${URL.createObjectURL(f)}">`}
+function pvCv(el){const f=el.files[0];if(f)$('#cvp').style.backgroundImage=`url(${URL.createObjectURL(f)})`}
+function cn(){const c=$('#c').value;$('#sn').textContent=c?'Sau khi gửi, tác phẩm sẽ chờ quản trị viên/ban tổ chức duyệt. Trong lúc chờ duyệt bạn vẫn có thể sửa và gửi lại.':'Tác phẩm sẽ hiển thị ngay trong Thư viện trên trang cá nhân của bạn. Bạn có thể cho tác phẩm tham gia cuộc thi sau trong mục “Tác phẩm của tôi”.';$('#sb').textContent=c?'Gửi duyệt':'Đăng tác phẩm'}
+function lookDlg(){const n=PF.fullname||'';
+  modal(`<h3>Chỉnh sửa trang cá nhân</h3><label>Ảnh bìa</label><div id="cvp" class="pcover" style="height:130px;margin:4px 0 8px;border-radius:10px;${PF.cover?`background-image:url(/uploads/${PF.cover})`:''}"></div><input id="cvf" type="file" accept="image/*" onchange="pvCv(this)">
+   <label>Ảnh đại diện</label><div class="row" style="gap:14px;margin:4px 0 10px"><span id="avp">${av(PF.avatar,n||PF.username,80)}</span><input id="avf" type="file" accept="image/*" onchange="pvAv(this)"></div>
+   <label>Tên hiển thị</label><input id="lfn" value="${E(n)}" maxlength="80" placeholder="${E(PF.username)}">
+   <div class="row end"><button class="ghost" onclick="closeM()">Hủy</button><button onclick="saveLook()">Lưu</button></div>`,520)}
+async function pickImg(kind,el){const f=el.files[0];el.value='';if(!f)return;
+  if(!/^image\/(jpeg|png|gif|webp)$/.test(f.type))return toast('Ảnh phải là jpg, png, gif hoặc webp');
+  if(f.size>10*1024*1024)return toast('Ảnh quá lớn (tối đa 10MB)');
+  const box=el.closest(kind=='avatar'?'.avw':'.pcover');box.classList.add('busy');
+  const d=new FormData();d.append('fullname',PF.fullname||'');d.append(kind,f);
+  const r=await api('/api/profile/look',d);box.classList.remove('busy');
+  if(msg(r)){toast(kind=='avatar'?'Đã đổi ảnh đại diện':'Đã đổi ảnh bìa',1);await refreshMe();render(true)}}
+function saveLook(){const f=new FormData();f.append('fullname',$('#lfn').value.trim());
+  if($('#avf').files[0])f.append('avatar',$('#avf').files[0]);if($('#cvf').files[0])f.append('cover',$('#cvf').files[0]);
+  done(api('/api/profile/look',f),()=>{closeM();render(true)},'Đã cập nhật trang cá nhân')}
+async function up(){const f=$('#f').files[0],c=$('#c').value;if(!$('#t').value.trim())return toast('Hãy nhập tên tác phẩm');if(!f)return toast('Hãy chọn tệp tác phẩm');
+  const d=new FormData();d.append('contest_id',c);d.append('title',$('#t').value.trim());d.append('category',$('#ca').value);d.append('descr',$('#d').value);d.append('image',f);
+  if(msg(await api('/api/works',d))){toast(c?'Đã gửi, chờ duyệt':'Đã đăng tác phẩm',1);await refreshMe();go(c?'mine':'profile/'+me.id)}}
+const jn=id=>done(api('/api/participate',{product_id:id,contest_id:$('#j'+id).value}),()=>go('mine'),'Đã gửi tham gia, chờ duyệt');
+const sw=id=>done(api('/api/works/edit',{id,title:$('#et').value.trim(),descr:$('#ed').value}),()=>go(MYP()),'Đã lưu thay đổi');
+async function dw(id){if(await ask('Xóa tác phẩm này? Hành động không thể hoàn tác.','Xóa'))done(api('/api/works/delete',{id}),()=>go(MYP()),'Đã xóa tác phẩm')}
+async function sv(){const f=new FormData();[['fullname','fn'],['username','un'],['gender','gd'],['birthdate','bd']].forEach(([k,i])=>f.append(k,$('#'+i).value.trim()));
+  if(msg(await api('/api/profile',f))){toast('Đã lưu thay đổi',1);await refreshMe();render(true)}}
+function pwDlg(){modal(`<h3>Đổi mật khẩu</h3><div class="cw"><input id="pc" placeholder="Nhập mã xác nhận" autocomplete="off"><button class="ghost" onclick="sendCode()">Gửi mã</button></div><div id="pcm" style="font-size:13px;color:var(--ok);margin:-6px 0 8px;min-height:18px"></div>
+  <input id="po" type="password" placeholder="Nhập mật khẩu cũ" autocomplete="current-password"><input id="pn" type="password" placeholder="Nhập mật khẩu mới" autocomplete="new-password"><input id="pf" type="password" placeholder="Xác nhận mật khẩu mới" autocomplete="new-password">
+  <div class="row end"><button class="ghost" onclick="closeM()">Hủy</button><button onclick="chPw()">Đổi mật khẩu</button></div>`)}
+async function sendCode(){const r=await api('/api/password/code',{});if(msg(r))$('#pcm').textContent=r.message+' (mã thử nghiệm: 123456)'}
+async function chPw(){if(msg(await api('/api/password',{code:$('#pc').value.trim(),old:$('#po').value,new:$('#pn').value,confirm:$('#pf').value}))){closeM();toast('Đổi mật khẩu thành công',1)}}
+let EID=0;
+async function cform(id){EID=id||0;const c=id?CS.find(x=>x.id==id):{};const t=today();
+  $('#cf').innerHTML=`<div class="card"><h3>${id?'Sửa cuộc thi':'Tạo cuộc thi mới'}</h3><label>Tên cuộc thi</label><input id="f_t" value="${E(c.title)}"><div class="two"><div><label>Chủ đề</label><input id="f_th" value="${E(c.theme)}"></div><div><label>Giải thưởng</label><input id="f_pr" value="${E(c.prize)}"></div></div>
+   <label>Mô tả</label><textarea id="f_d" rows="3">${E(c.descr)}</textarea><label>Thể lệ</label><textarea id="f_ru" rows="3">${E(c.rules)}</textarea>
+   <label>Banner cuộc thi ${c.banner?'(đang có banner, chọn ảnh mới để thay)':''}</label><input id="f_b" type="file" accept="image/*" onchange="pv(this,'bp')"><div id="bp">${c.banner?`<img class="prev" src="/uploads/${c.banner}">`:''}</div>
+   <div class="two"><div><label>Thời gian nộp bài – từ ngày</label><input id="f_s" type="date" value="${c.start_date||t}"></div><div><label>đến ngày</label><input id="f_e" type="date" value="${c.end_date||''}"></div>
+   <div><label>Thời gian bình chọn – từ ngày</label><input id="f_vs" type="date" value="${c.vote_start||''}"></div><div><label>đến ngày</label><input id="f_ve" type="date" value="${c.vote_end||''}"></div></div>
+   <div class="row end"><button class="ghost" onclick="$('#cf').innerHTML=''">Hủy</button><button onclick="mk()">Lưu cuộc thi</button></div></div>`;$('#cf').scrollIntoView({behavior:'smooth'})}
+async function mk(){const g=k=>$('#f_'+k).value.trim(),f=new FormData();
+  if(!g('t'))return toast('Hãy nhập tên cuộc thi');if(!g('s')||!g('e'))return toast('Hãy chọn thời gian nộp bài');if(g('e')<g('s'))return toast('Ngày kết thúc nộp bài phải sau ngày bắt đầu');
+  if(g('vs')&&g('ve')&&g('ve')<g('vs'))return toast('Thời gian bình chọn không hợp lệ');
+  [['title','t'],['theme','th'],['descr','d'],['rules','ru'],['prize','pr'],['start_date','s'],['end_date','e'],['vote_start','vs'],['vote_end','ve']].forEach(([k,i])=>f.append(k,g(i)));
+  if($('#f_b').files[0])f.append('banner',$('#f_b').files[0]);if(EID)f.append('id',EID);
+  if(msg(await api(EID?'/api/contests/edit':'/api/contests',f))){toast('Đã lưu cuộc thi',1);render(true)}}
+const cl=id=>done(api('/api/contests/close',{id}),()=>render(true),'Đã đóng cuộc thi');
+async function pub(id){if(await ask('Chốt xếp hạng và công bố kết quả chính thức?','Công bố'))done(api('/api/contests/publish',{id}),()=>render(true),'Đã công bố kết quả')}
+async function dc(id){if(await ask('Xóa cuộc thi cùng toàn bộ dữ liệu liên quan?','Xóa'))done(api('/api/contests/delete',{id}),()=>render(true),'Đã xóa cuộc thi')}
+async function rv(id,a){let reason='';if(a=='reject'){reason=await askText('Từ chối tác phẩm','Lý do từ chối (không bắt buộc)');if(reason===null)return}
+  done(api('/api/works/review',{id,action:a,reason}),()=>render(true),a=='approve'?'Đã duyệt tác phẩm':'Đã từ chối tác phẩm')}
+async function votesDlg(c,p){const l=await list(`/api/votes/monitor?contest=${c}&product=${p}`);
+  modal(`<h3>Người đã bình chọn${l[0]?' – '+E(l[0].title):''}</h3>${l.length?`<div class="ov-x"><table class="tbl"><tr><th>Tài khoản</th><th>Thời gian</th><th>Trạng thái</th></tr>${l.map(v=>`<tr><td><b>${E(v.voter)}</b>${v.newacc?' <small class="mut">(tài khoản mới)</small>':''}</td><td>${DT(v.at)}</td><td><span class="tag ${v.status=='valid'?'live':'bad'}">${v.status=='valid'?'hợp lệ':'đã hủy'}</span></td></tr>`).join('')}</table></div>`:empty('Chưa có lượt bình chọn nào.')}<div class="row end"><button onclick="closeM()">Đóng</button></div>`,560)}
+async function rmWork(pid){const r=await askText('Gỡ tác phẩm khỏi cuộc thi','Lý do gỡ (không bắt buộc)');if(r===null)return;done(api('/api/works/remove',{id:pid,reason:r.trim()}),()=>render(true),'Đã gỡ tác phẩm')}
+const rs=(id,a)=>done(api('/api/reports/resolve',{id,action:a}),()=>render(true),'Đã xử lý báo cáo');
+const vc=(id,status)=>done(api('/api/votes/cancel',{id,status}),()=>render(true));
+const tmp=()=>done(api('/api/users/temp',{username:$('#nu').value.trim(),password:$('#np').value,days:$('#nd').value}),()=>render(true),'Đã cấp tài khoản tạm thời');
+const lk=(id,status)=>done(api('/api/users/lock',{id,status}),()=>render(true));
+const wn=id=>done(api('/api/users/warn',{id}),()=>render(true),'Đã cảnh cáo');
+const rl=(id,role)=>done(api('/api/users/role',{id,role}),()=>render(true));
+async function du(id){if(await ask('Xóa tài khoản này cùng các tác phẩm của họ?','Xóa'))done(api('/api/users/delete',{id}),()=>render(true),'Đã xóa tài khoản')}
+const POL={
+ terms:['Điều khoản sử dụng','Khi sử dụng Artmeet, bạn đồng ý cung cấp thông tin chính xác, không đăng nội dung vi phạm pháp luật, phản cảm hoặc xâm phạm quyền của người khác. Artmeet có quyền gỡ nội dung và khóa tài khoản vi phạm.'],
+ privacy:['Chính sách bảo mật','Artmeet chỉ thu thập thông tin cần thiết để vận hành tài khoản và cuộc thi (tên tài khoản, email, hồ sơ). Chúng tôi không bán thông tin cá nhân cho bên thứ ba và áp dụng các biện pháp hợp lý để bảo vệ dữ liệu.'],
+ rules:['Quy chế cuộc thi','Mỗi tài khoản được bình chọn một lần cho mỗi tác phẩm và không được bình chọn cho tác phẩm của chính mình. Tác phẩm phải được ban tổ chức duyệt trước khi hiển thị. Hành vi gian lận bình chọn sẽ bị hủy lượt và có thể bị khóa tài khoản.'],
+ copyright:['Chính sách bản quyền','Tác giả giữ toàn bộ bản quyền đối với tác phẩm của mình và cam kết tác phẩm đăng tải là sản phẩm do chính mình sáng tạo. Nếu phát hiện vi phạm bản quyền, hãy dùng nút “Báo cáo” để Artmeet xử lý.']};
+const policy=k=>modal(`<h3>${POL[k][0]}</h3><p>${POL[k][1]}</p><div class="row end"><button onclick="closeM()">Đã hiểu</button></div>`,480);
+(async()=>{await refreshMe();render()})();
+setInterval(async()=>{
+  if(!staff())return;
+  const m=(await list('/api/me'))[0];if(!m)return;
+  const rp=(await list('/api/reports')).length;
+  if(m.pending!=me.pending||rp!=me.reports){
+    me=m;me.reports=rp;
+    const a=$('#nav a[data-p="admin"]'),tot=(me.pending||0)+rp;
+    if(a)a.innerHTML=(me.role=='admin'?'Quản trị viên':'Ban tổ chức')+(tot?`<i class="bd">${tot}</i>`:'');
+  }
+},5000);
+</script></body></html>
